@@ -1,0 +1,12 @@
+export { default as Amex } from "./amex.svg";
+export { default as ApplePay } from "./apple-pay.svg";
+export { default as GooglePay } from "./google-pay.svg";
+export { default as Citadele } from "./citadele.svg";
+export { default as Coop } from "./coop.svg";
+export { default as LHV } from "./lhv.svg";
+export { default as Luminor } from "./luminor.svg";
+export { default as Master } from "./master.svg";
+export { default as Revolut } from "./revolut.svg";
+export { default as SEB } from "./seb.svg";
+export { default as SwedBank } from "./swed-bank.svg";
+export { default as Visa } from "./visa.svg";

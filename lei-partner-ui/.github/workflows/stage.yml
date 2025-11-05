@@ -1,0 +1,23 @@
+name: Deploy to Server
+
+on:
+  push:
+    branches:
+      - stage
+jobs:
+  deploy:
+    runs-on: self-hosted
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Build and Push Docker Image
+        run: |
+          docker build -t lei-ui-stage -f app/Dockerfile .
+          docker save lei-ui-stage | gzip > lei-ui-stage.tar.gz
+          scp -o StrictHostKeyChecking=no lei-ui-stage.tar.gz ${{secrets.PROD_USER}}@${{secrets.PROD_SERVER}}:/var/www/stage/lei-ui
+
+      - name: SSH into Server and Deploy
+        run: |
+          ssh -o StrictHostKeyChecking=no ${{secrets.PROD_USER}}@${{secrets.PROD_SERVER}} 'cd /var/www/stage/lei-ui && gunzip -c lei-ui-stage.tar.gz | docker load && docker compose up -d'

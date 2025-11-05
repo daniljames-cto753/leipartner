@@ -1,0 +1,26 @@
+User-agent: *
+Disallow: /company/
+Disallow: /en-gb/muugitingimused/
+Disallow: /en-gb/privaatsuspoliitika/
+Disallow: /en-ee/muugitingimused/
+Disallow: /en-ee/privaatsuspoliitika/
+Disallow: /en-ie/muugitingimused/
+Disallow: /en-ie/privaatsuspoliitika/
+Disallow: /en-dk/muugitingimused/
+Disallow: /en-dk/privaatsuspoliitika/
+Disallow: /en-lu/muugitingimused/
+Disallow: /en-lu/privaatsuspoliitika/
+Disallow: /en-nl/muugitingimused/
+Disallow: /en-nl/privaatsuspoliitika/
+Disallow: /en-ng/muugitingimused/
+Disallow: /en-ng/privaatsuspoliitika/
+Disallow: /en-ee/en-ee/privaatsuspoliitika
+
+User-agent: *
+Allow: /
+
+# Sitemap location
+Sitemap: https://leipartner.com/sitemap.xml
+
+# Crawl-delay for all bots
+Crawl-delay: 10

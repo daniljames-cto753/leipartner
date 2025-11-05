@@ -1,0 +1,1 @@
+export const LANG_CODE_LENGTH = 2;

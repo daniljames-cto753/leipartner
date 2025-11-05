@@ -1,0 +1,121 @@
+<!-- templates/invoice.hbs -->
+
+<html lang='en'>
+
+  <head>
+    <meta charset='UTF-8' />
+    <title>Invoice</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 20px; } .invoice-container
+      { max-width: 600px; margin: auto; border: 1px solid #ddd; padding: 20px;
+      border-radius: 8px; box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); } .header {
+      text-align: center; padding: 20px 0; } .header img { max-width: 150px; }
+      .details, .items, .footer { margin-top: 20px; } .details table, .items
+      table { width: 100%; border-collapse: collapse; } .details table {
+      background: #eee; border-radius: 10px; } .details table td { padding: 8px;
+      text-align: left; } .items table td, .items table th { border: 1px solid
+      #ddd; padding: 8px; text-align: left; } .borderless td { border: none
+      !important; } .separator { width: 100%; height: 1px; border-bottom: 1px
+      solid #ddd; margin: 30px 0; } .footer { text-align: center; font-size:
+      12px; color: #888; }
+    </style>
+  </head>
+
+  <body>
+    <div class='invoice-container'>
+      <div class='header'>
+        <div class='logo'>
+          <img
+            src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKwAAAAdCAMAAAAAeXc6AAACmlBMVEUAAAAAAAAAAABVVVVAQEAzMzMrKyskJCQAn2BAQEAAqnEzMzMuLi4rKys7Ozs3NzczMzMwMDAtLS05OTkzMzMuLi4xMTEArW0AqmYzMzMArWsAqmwuLi4ArWk1NTU0NDQzMzMvLy8zMzMyMjIxMTE0NDQzMzMyMjIxMTEwMDA0NDQxMTEwMDA0NDQyMjIxMTEAqmkxMTE0NDQzMzMxMTExMTEzMzMyMjIyMjIzMzMyMjIyMjIxMTEwMDAyMjIyMjIArGgxMTEAq2kyMjIyMjIxMTEArWkyMjIxMTExMTEzMzMyMjIyMjIxMTExMTEyMjIyMjIxMTEzMzMyMjIyMjIzMzMyMjIxMTEzMzMzMzMyMjIxMTEzMzMyMjIyMjIxMTEAq2ozMzMArGkzMzMyMjIAq2oxMTExMTEzMzMyMjIyMjIzMzMyMjIyMjIzMzMyMjIyMjICrGoxMTEzMzMyMjIyMjIyMjIxMTEzMzMyMjIyMjIxMTEzMzMyMjIyMjIxMTEzMzMyMjIyMjIxMTEzMzMyMjIyMjIyMjICrWsyMjIzMzMBrGkyMjIyMjIyMjIyMjIzMzMyMjIyMjIyMjIyMjIxMTEyMjIyMjIyMjIyMjIyMjIyMjIxMTEBrGoyMjIyMjIBrGkyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIzMzMyMjIyMjIyMjIyMjIyMjIyMjIBrGoyMjIBrGoyMjIyMjIBrGoyMjIBrGoyMjIBrGoyMjIBrGsyMjIyMjIzMzMyMjIyMjIyMjIyMjIxMTEyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIBrGoyMjIBrGoyMjIyMjIyMjIBrGoyMjL///+ucun6AAAA23RSTlMAAQIDBAUGBwgICQoLDA0ODxAREhQWGhweHh8hISIiJygrLS4vMTIzNDU2OTo7PT4/P0BBQ0RGR0hLTE1OT1FSU1NVVldYWlxdXl9gYWJjZWdoamtsb3Byc3R1d3h6e3x9fX5+f4CBgoOEhYiJi42OkJGRkpOUlZaXmJqbnJ6foKGipKWmp6ipqqqrrKytrq+wsbKztLW2uLm8vb6/wsLDxMXGx8jKy8zNz9DR0tPV1tra29vc3d3e3+Dg4eHi4+Tl5ufo6err7O7v8PHy8/T19vf4+fr7+/z8/f5ja6d6AAAAAWJLR0TdcGezIQAAA/xJREFUWMPd2PtbFFUAxvEXDNAiI9JasiwKISopQ0Vqy0wK0+xqZWZgVyS0u9rFMqKbpmVZmVFSaA5akZQMZEQIBJZ5AVeC5fvH9MPZ2Qu77D4PaM/W+9Ocy858dp4z55wZDTp5T5Iu/MUp/v3j42MVbwnFBmkHB786Pc6xIdpH4h2rSQHt3rjHBmlPxD9WrianzqkBpgR+UkRQ8qQDUGhatvsqu79ZkhbjuhMnT047GdiAdqRYoDkr+nUrYfFJwfq1w2I9Pzm5bAi2y7btlj6g+ex/Cetoh8U2BHcOwd4lSeMeGAhYzkwdcskzkiNgk4b8t9SUIb9KOkd618mzNzk5T9Kkn0eDlZ6D7ZKUW/Un/PHWVElSnm1/pOv2UKbP7cPQbdsbpHdse2biHXX9HN2U65zxqo1deFursiVJ0217o6ZV99ERuOQt/nt8oyS5GkeFnQUtkpb2mRE8sFySCqDubi+UqcE3sr+WaqC42pQ8t0qSkl/0tQ48LEluqL2zH2BYrFyNo8EWQoO0ANj2xJM7gYUG29EDxx/TB1Y3tFrWq1INtMGhPZ1Az8WStB76t5RX7MKMFDf81kt0rFyNo8Cuh081vouBIkkqgf1jpAKAgzcnhTxgNUDffclKXNgPqyTNg/ZsSVoEvRmSG6BrXlpSdhSsXI3DT10ek6Vh2PvT09PTc14H5qsYNkuSElsgx2AH8obMBjXAIknSatgt6Qe43vTZDI8abG9u6NMWjtXVMefZkjCsPzuSVVhRcY1p+ARmG+ybCsc2nybfkO6QcuBXX58FUG2wLysWNsqd7dtvcs+w2K0TTdUlt6/csLNtAOYb7MwI2FWmKhu6pNvAc9DkMPxusFNjYUc2Zlssy9r18fPTEiRJc+r9eoP1pEbA+sb5FOiSSoPXRzolN/SkxMC6mkYzG5iUAXTWVpXXO9g2RcDODcY+BN9W+FMqucFWdKyraXDU2CzgpQxJ2uFg6yNhbwjGLoDPQmBuqPMdnqIVzLmxW8zaedTB1sXEZsEx337s3BkzLjeLwqncG/iyFsolSUsIw66BpyJi9T284J+s18TGRth15U/wJUVFsM8pTUiOgl0O9eOlhPm94djF0HGBxiWEY+cCT6dJZ60AT2ZMbKT9rD/FofvZ2VGwl3qhvbKyAW9bGDbDA559x5LCsVoHHKnbfQQoVSzs+ZHeFEaC1YNeALwl74dhda8XIBJ2zArfuT0lioWN8A5WG5QCTQ8uTpM+rK290vR7xbLmhDzJ+ZsOHG99O08rLeta6QrLeiPQNmtre/cXY7TWsvJNxUWWtc0cZa7+7tBf9c9kmv2iZb32f3i7Df5usOw/9EXmy7HxjQ1YT+xdFnfWfwCiHuk/qc47ngAAAABJRU5ErkJggg=='
+            alt='Logo'
+            width='172'
+            height='29'
+          />
+        </div>
+      </div>
+
+      <div class='details'>
+        <table>
+          <tr>
+            <td><strong>Date:</strong> {{invoiceDate}}</td>
+            <td><strong>Invoice No:</strong> {{invoiceNumber}}</td>
+          </tr>
+          <tr>
+            <td>
+              <div>
+                <strong>Client:</strong>
+                <p>{{clientName}}</p>
+                <p>{{companyId}}</p>
+                <p>{{address}}</p>
+              </div>
+            </td>
+            <td>
+              {{#if isPaid}}
+                <strong>Paid:</strong>
+                {{paidDate}}
+              {{/if}}
+            </td>
+          </tr>
+        </table>
+      </div>
+
+      <div class='items'>
+        <table>
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Price</th>
+              <th>VAT</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>{{subscriptionLabel}}</td>
+              <td>{{subscriptionPrice}} EUR</td>
+              <td>{{subscriptionVAT}} EUR</td>
+              <td>{{subscriptionTotal}} EUR</td>
+            </tr>
+            {{#if fastTrackFee}}
+              <tr>
+                <td>Fast Track Fee</td>
+                <td>{{fastTrackFee}} EUR</td>
+                <td>{{fastTrackVAT}} EUR</td>
+                <td>{{fastTrackTotal}} EUR</td>
+              </tr>
+            {{/if}}
+
+            <tr class='borderless'>
+              <td></td>
+              <td></td>
+              <td><strong>Amount</strong></td>
+              <td>{{totalAmount}} EUR</td>
+            </tr>
+            <tr class='borderless'>
+              <td></td>
+              <td></td>
+              <td><strong>Vat {{vatPercentage}}%</strong></td>
+              <td>{{totalVAT}} EUR</td>
+            </tr>
+            <tr class='borderless'>
+              <td></td>
+              <td></td>
+              <td><strong>Total</strong></td>
+              <td>{{grandTotal}} EUR</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class='separator'></div>
+
+      <div class='footer'>
+        <p>LEIPARTNER OÜ</p>
+        <p>Männi tee 13a, Haaslava, Tartumaa, Eesti</p>
+        <p>Vat no:EE102851526</p>
+        <p>IBAN: EE862200221088473852 | SWIFT: HABAEE2X</p>
+      </div>
+    </div>
+  </body>
+
+</html>
